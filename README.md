@@ -76,6 +76,6 @@ Le impostazioni stanno in `%AppData%\GpsBridge\settings.json`, i punti in `waypo
 
 ## Licenza
 
-Ideato e sviluppato da **Stefano Rossi** ([natmus.net](https://natmus.net), [@BadCactus634](https://github.com/BadCactus634)). Uso non commerciale, licenza [PolyForm Noncommercial 1.0.0](LICENSE): vietato venderla o usarla in prodotti commerciali senza permesso scritto dell'autore (le versioni fino alla 1.1.1 erano MIT). Componenti di terze parti in [THIRD-PARTY.md](THIRD-PARTY.md).
+Ideato e sviluppato da **Stefano Rossi** ([natmus.net](https://natmus.net), [@BadCactus634](https://github.com/BadCactus634)). Uso non commerciale, licenza [PolyForm Noncommercial 1.0.0](LICENSE): vietato venderla o usarla in prodotti commerciali senza permesso scritto dell'autore. Componenti di terze parti in [THIRD-PARTY.md](THIRD-PARTY.md).
 
 

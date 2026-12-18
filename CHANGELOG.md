@@ -1,7 +1,7 @@
 # Changelog
 
 ## Licenza - 2026-12-18
-- Licenza cambiata da MIT a PolyForm Noncommercial 1.0.0 (niente uso commerciale, attribuzione richiesta). Chi ha gia' scaricato le versioni precedenti le tiene sotto MIT.
+- Licenza cambiata da MIT a PolyForm Noncommercial 1.0.0 (niente uso commerciale, attribuzione richiesta).
 
 ## 1.1.1 - 2026-11-16
 - **Costellazioni**: il ricevitore (u-blox M10) puo' usarne al massimo 3 insieme; con 4 accese tornava al solo GPS. L'app ora legge il limite (UBX-MON-GNSS), attiva GPS + Galileo + GLONASS (BeiDou solo se la scegli al loro posto) e lo spiega in Impostazioni e Diagnostica.
