@@ -8,7 +8,6 @@ Released (1.1.1). Windows app, updates itself from GitHub releases.
 
 ## Waiting on the owner
 
-- Choice of license for future versions.
 
 ## Pitfalls
 
