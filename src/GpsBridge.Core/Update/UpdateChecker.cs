@@ -5,7 +5,7 @@ namespace GpsBridge.Core.Update;
 
 public sealed record UpdateInfo(Version Version, string DownloadUrl, string Notes, string PageUrl, string? Sha256, long Size);
 
-/// <summary>Controlla l'ultima release pubblicata su GitHub e scarica l'installer (con verifica SHA-256 quando GitHub la fornisce).</summary>
+/// <summary>Checks the latest release published on GitHub and downloads the installer, accepted only if its SHA-256 is the one GitHub declares.</summary>
 public sealed class UpdateChecker
 {
     public const string AssetName = "GpsBridge-setup.exe";
@@ -49,13 +49,16 @@ public sealed class UpdateChecker
 
     static Version Normalize(Version v) => new(Math.Max(v.Major, 0), Math.Max(v.Minor, 0), Math.Max(v.Build, 0));
 
-    /// <summary>Scarica l'installer in <paramref name="path"/>. Solo da github.com; se manca o non torna lo SHA-256 il file viene cancellato.</summary>
+    /// <summary>Downloads the installer to <paramref name="path"/>, from github.com only. Without a SHA-256 nothing is downloaded, on a mismatch the file is deleted: only a verified installer is ever left in <paramref name="path"/>.</summary>
     public async Task DownloadAsync(UpdateInfo u, string path, IProgress<double>? progress = null, CancellationToken ct = default)
     {
         var uri = new Uri(u.DownloadUrl);
         bool trusted = uri.Host == "github.com" || uri.Host.EndsWith(".github.com") || uri.Host.EndsWith(".githubusercontent.com") || uri.Host == new Uri(_apiBase).Host;
         if (!trusted || (uri.Scheme != Uri.UriSchemeHttps && !uri.IsLoopback))
             throw new InvalidOperationException("Indirizzo di download non attendibile: " + uri.Host);
+        File.Delete(path);   // an installer from an earlier download must not survive a refusal
+        if (string.IsNullOrWhiteSpace(u.Sha256))
+            throw new InvalidDataException("GitHub non fornisce lo SHA-256 dell'installer: aggiornamento non verificabile.");
         string tmp = path + ".part";
         try
         {
@@ -72,11 +75,10 @@ public sealed class UpdateChecker
                     if (total > 0) progress?.Report((double)done / total);
                 }
             }
-            if (u.Sha256 is { } want)
+            await using (var fs = File.OpenRead(tmp))
             {
-                await using var fs = File.OpenRead(tmp);
                 var got = Convert.ToHexString(await SHA256.HashDataAsync(fs, ct)).ToLowerInvariant();
-                if (got != want.ToLowerInvariant()) throw new InvalidDataException("Il file scaricato non corrisponde alla firma SHA-256 della release.");
+                if (got != u.Sha256.ToLowerInvariant()) throw new InvalidDataException("Il file scaricato non corrisponde alla firma SHA-256 della release.");
             }
             File.Move(tmp, path, true);
         }

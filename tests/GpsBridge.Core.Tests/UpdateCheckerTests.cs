@@ -81,6 +81,20 @@ public class UpdateCheckerTests : IDisposable
         Assert.False(File.Exists(p2));
     }
 
+    [Theory]
+    [InlineData(null)]   // GitHub gave no digest
+    [InlineData("")]     // "sha256:" with nothing after it
+    public async Task Download_without_a_sha256_is_refused_and_leaves_no_file(string? digest)
+    {
+        var h = new FakeHandler { Respond = _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Encoding.ASCII.GetBytes("INSTALLER")) } };
+        var path = Path.Combine(_dir, "unverified.exe");
+        File.WriteAllText(path, "left over from an older download");
+        var u = new UpdateInfo(new Version(1, 2, 0), "https://github.com/x/y/releases/download/v1.2.0/GpsBridge-setup.exe", "n", "https://github.com/x", digest, 9);
+        await Assert.ThrowsAsync<InvalidDataException>(() => Make(h).DownloadAsync(u, path));
+        Assert.Empty(Directory.GetFiles(_dir));
+        Assert.Empty(h.Urls);   // nothing to verify against: not even downloaded
+    }
+
     [Fact]
     public async Task Download_refuses_urls_outside_github()
     {

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Updates: an installer without a SHA-256 from GitHub is refused instead of being run unverified.
+
 ## License - 2026-12-18
 - License changed from MIT to PolyForm Noncommercial 1.0.0 (no commercial use, attribution required).
 
