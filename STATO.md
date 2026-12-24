@@ -1,6 +1,6 @@
 # Status
 
-Released (1.1.1). Windows app, updates itself from GitHub releases.
+Released (1.1.2). Windows app, updates itself from GitHub releases.
 
 ## To do
 

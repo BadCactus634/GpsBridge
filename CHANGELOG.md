@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.2 - 2026-12-24
 - Updates: an installer without a SHA-256 from GitHub is refused instead of being run unverified.
 
 ## License - 2026-12-18
